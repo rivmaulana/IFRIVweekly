@@ -11,12 +11,12 @@
         </td>
         
         <td>
-            <a href="Profile.php">Profile</a>
+            <a href="profil.php">Profile</a>
         </td>
         <td>
-            <a href="Contact.php">Contact</a>
+            <a href="contact.php">Contact</a>
         </td>
-        <td><a href="Mahasiswa.php">Mahasiswa</a></td>
+        <td><a href="mahasiswa.php">Mahasiswa</a></td>
         <td><a href="inputdata.php">Input Data</a></td>
     </tr>
 </table>

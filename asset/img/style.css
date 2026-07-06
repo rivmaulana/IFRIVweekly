@@ -26,6 +26,50 @@ table {
     margin-bottom: 25px;
 }
 
+.student-table {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+}
+
+.student-table th,
+.student-table td {
+    border: 1px solid #e5e7eb;
+    padding: 12px 15px;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.student-table th {
+    background-color: #f3f4f6;
+    color: #111827;
+    font-weight: 700;
+}
+
+.student-table img {
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.action-cell {
+    display: table-cell;
+}
+
+.btn-delete {
+    display: inline-block;
+    background-color: #ef4444;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-left: 6px;
+}
+
+.btn-delete:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
 table td {
     border: 1px solid #e5e7eb;
     padding: 15px 25px;

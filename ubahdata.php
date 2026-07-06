@@ -9,14 +9,14 @@ $data = mysqli_fetch_assoc($query_tampil);
 
 // Proses jika tombol "Simpan Perubahan" diklik
 if (isset($_POST['simpan_ubah'])) {
-    $nama    = $_POST['nama'];
-    $jurusan = $_POST['jurusan'];
-    $email   = $_POST['email'];
-    $no_hp   = $_POST['no_hp'];
+    $nama           = $_POST['nama'];
+    $program_studi  = $_POST['program_studi'];
+    $email          = $_POST['email'];
+    $no_hp          = $_POST['no_hp'];
 
     $query_update = "UPDATE mahasiswa SET 
                      nama = '$nama', 
-                     jurusan = '$jurusan', 
+                     program_studi = '$program_studi', 
                      email = '$email', 
                      no_hp = '$no_hp' 
                      WHERE nim = '$nim_edit'";
@@ -54,9 +54,9 @@ if (isset($_POST['simpan_ubah'])) {
                 <td><input type="text" name="nama" value="<?= $data['nama']; ?>" required></td>
             </tr>
             <tr>
-                <td>Jurusan</td>
+                <td>Program Studi</td>
                 <td>:</td>
-                <td><input type="text" name="jurusan" value="<?= $data['jurusan']; ?>" required></td>
+                <td><input type="text" name="program_studi" value="<?= $data['program_studi']; ?>" required></td>
             </tr>
             <tr>
                 <td>Email</td>

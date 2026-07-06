@@ -2,12 +2,15 @@
 
     require 'fungsi.php';
     if (isset($_POST['simpan_ubah'])) {
-        $nim       = $_POST['nim'];
-        $nama      = $_POST['nama'];
-        $jurusan   = $_POST['jurusan'];
-        $email     = $_POST['email'];
-        $no_hp     = $_POST['no_hp'];
-        $foto_lama = $_POST['foto_lama']; 
+        $nim            = $_POST['nim'];
+        $nama           = $_POST['nama'];
+        $program_studi  = $_POST['program_studi'];
+        $email          = $_POST['email'];
+        $no_hp          = $_POST['no_hp'];
+        $uts            = $_POST['uts'];
+        $uas            = $_POST['uas'];
+        $tugas          = $_POST['tugas'];
+        $foto_lama      = $_POST['foto_lama']; 
         if ($_FILES['foto']['error'] === 4) {
             $foto = $foto_lama; 
         } else {
@@ -18,9 +21,12 @@
         }
         $query_update = "UPDATE mahasiswa SET 
                          nama = '$nama', 
-                         jurusan = '$jurusan', 
+                         program_studi = '$program_studi', 
                          email = '$email', 
                          no_hp = '$no_hp',
+                         uts = '$uts',
+                         uas = '$uas',
+                         tugas = '$tugas',
                          foto = '$foto' 
                          WHERE nim = '$nim'";
 
@@ -140,18 +146,23 @@
     </div>
     <br><br>
     
-    <table border="1" cellspacing="0" cellpadding="5px">
-        <tr>
-            <th>No</th>
-            <th>Nama</th>
-            <th>NIM</th>
-            <th>Jurusan</th>
-            <th>Email</th>
-            <th>No.HP</th>
-            <th>Foto</th> 
-            <th>Aksi</th>
-        </tr>
-        
+    <table class="student-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIM</th>
+                <th>Program Studi</th>
+                <th>Email</th>
+                <th>No.HP</th>
+                <th>UTS</th>
+                <th>UAS</th>
+                <th>Tugas</th>
+                <th>Foto</th> 
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
         <?php
         $no = 1;
         foreach($mahasiswas as $mhs) 
@@ -162,9 +173,12 @@
             <td align="center"><?php echo $mhs['id']; ?></td>
             <td><?php echo $mhs['nama']; ?></td>
             <td align="center"><?php echo $mhs['nim']; ?></td>
-            <td align="center"><?php echo $mhs['jurusan']; ?></td>
+            <td align="center"><?php echo $mhs['program_studi']; ?></td>
             <td align="center"><?php echo $mhs['email']; ?></td>
             <td><?php echo $mhs['no_hp']; ?></td>
+            <td align="center"><?php echo $mhs['uts']; ?></td>
+            <td align="center"><?php echo $mhs['uas']; ?></td>
+            <td align="center"><?php echo $mhs['tugas']; ?></td>
             
             <td align="center">
                 <?php 
@@ -176,9 +190,9 @@
                 ?>
             </td>
 
-            <td align="center">
+            <td align="center" class="action-cell">
                 <button type="button" onclick="document.getElementById('editModal<?= $mhs['nim']; ?>').style.display='block'">Edit</button>
-                <a href="hapus data.php?id=<?php echo $mhs['id']; ?>" onclick="return confirm('Yakin ingin menghapus data?')"><button>Hapus</button></a>
+                <a href="hapus data.php?id=<?php echo $mhs['id']; ?>" class="btn-delete" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">Hapus</a>
             </td>
         </tr>
 
@@ -200,8 +214,8 @@
                         <input type="text" name="nama" value="<?= $mhs['nama']; ?>" required>
                     </div>
                     <div class="form-group">
-                        <label>Jurusan</label>
-                        <input type="text" name="jurusan" value="<?= $mhs['jurusan']; ?>" required>
+                        <label>Program Studi</label>
+                        <input type="text" name="program_studi" value="<?= $mhs['program_studi']; ?>" required>
                     </div>
                     <div class="form-group">
                         <label>Email</label>
@@ -210,6 +224,18 @@
                     <div class="form-group">
                         <label>No. HP</label>
                         <input type="text" name="no_hp" value="<?= $mhs['no_hp']; ?>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>UTS</label>
+                        <input type="number" name="uts" value="<?= $mhs['uts']; ?>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>UAS</label>
+                        <input type="number" name="uas" value="<?= $mhs['uas']; ?>" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tugas</label>
+                        <input type="number" name="tugas" value="<?= $mhs['tugas']; ?>" required>
                     </div>
                     
                     <div class="form-group">
@@ -226,45 +252,9 @@
         <?php
         } 
         ?>
+        </tbody>
     </table>
 
-    <br><br>
-
-    <table border="1" cellspacing="0" cellpadding="5px">
-        <tr>
-            <th>No</th>
-            <th>Nama</th>
-            <th>UTS</th>
-            <th>UAS</th>
-            <th>Tugas</th>
-            <th>Foto</th>
-        </tr>
-        <tr>
-            <td align="center">1</td>
-            <td>Rangga</td>
-            <td align="center">85</td>
-            <td align="center">88</td>
-            <td align="center">95</td>
-            <td align="center"><img src="asset/img/rangga.jpeg" width="80" height="80"></td>
-        </tr>
-        <tr>
-            <td align="center">2</td>
-            <td>Vincent</td>
-            <td align="center">80</td>
-            <td align="center">90</td>
-            <td align="center">90</td>
-            <td align="center"><img src="asset/img/vincent.jpg" width="80" height="80"></td>
-        </tr>
-        <tr>
-            <td align="center">3</td>
-            <td>Sir Bradpit</td>
-            <td align="center">85</td>
-            <td align="center">87</td>
-            <td align="center">95</td>
-            <td align="center"><img src="asset/img/sir%20bradpit.jpg" width="80" height="80"></td>
-        </tr>
-    </table>
-    
     <hr>
     
     <h3>Latihan</h3>

@@ -4,7 +4,7 @@ require 'fungsi.php';
 if(isset($_POST['submit'])) {
     $nama = $_POST['nama'];
     $nim = $_POST['nim'];
-    $jurusan = $_POST['prodi']; 
+    $program_studi = $_POST['prodi']; 
     $email = $_POST['email'];
     $no_hp = $_POST['no_hp'];
     
@@ -16,8 +16,8 @@ if(isset($_POST['submit'])) {
     }
 
     // Perintah memasukkan data ke database
-    $query = "INSERT INTO mahasiswa (nama, nim, jurusan, email, no_hp, foto)
-              VALUES ('$nama', '$nim', '$jurusan', '$email', '$no_hp', '$foto')";
+    $query = "INSERT INTO mahasiswa (nama, nim, program_studi, email, no_hp, foto)
+              VALUES ('$nama', '$nim', '$program_studi', '$email', '$no_hp', '$foto')";
 
     mysqli_query($koneksi, $query);
 
