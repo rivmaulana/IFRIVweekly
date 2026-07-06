@@ -14,6 +14,7 @@
  <td><a href="contact.php">Contact</a></td>
  <td><a href="mahasiswa.php">Data Mahasiswa</a></td>
  <td><a href="inputdata.php">Input Data</a></td>
+ <td><a href="logout.php" onclick="return confirm('Apakah Anda yakin ingin logout?');">Logout</a></td>
  </tr>
 </table>
 <br> <div style="padding: 10px; font-family: Arial, sans-serif;">

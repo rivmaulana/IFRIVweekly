@@ -1,6 +1,12 @@
 <?php
+session_start();
 
-    require 'fungsi.php';
+if (!isset($_SESSION['login'])) {
+    header('Location: login.php');
+    exit;
+}
+
+require 'fungsi.php';
     if (isset($_POST['simpan_ubah'])) {
         $nim            = $_POST['nim'];
         $nama           = $_POST['nama'];
@@ -135,6 +141,9 @@
             </td>
             <td>
                 <a href="inputdata.php">Input Data</a>
+            </td>
+            <td>
+                <a href="logout.php" onclick="return confirm('Apakah Anda yakin ingin logout?');">Logout</a>
             </td> 
         </tr>
     </table>

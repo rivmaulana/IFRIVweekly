@@ -19,6 +19,7 @@
         <td><a href="mahasiswa.php">Mahasiswa</a></td>
         <td>
             <a href="inputdata.php">Input Data</a></td>
+        <td><a href="logout.php" onclick="return confirm('Apakah Anda yakin ingin logout?');">Logout</a></td>
     </tr>
 </table>
 <h2>Contact Saya</h2>
